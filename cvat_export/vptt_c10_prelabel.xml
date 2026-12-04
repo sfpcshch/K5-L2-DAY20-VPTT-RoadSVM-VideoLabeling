@@ -1,0 +1,349 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <name>vptt_c10_prelabel</name>
+      <size>20</size>
+      <mode>interpolation</mode>
+      <original_size>
+        <width>1280</width>
+        <height>720</height>
+      </original_size>
+    </task>
+  </meta>
+  <track id="1" label="drivable" source="auto">
+    <polygon frame="0" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,627.00;0.00,668.00;1279.00,668.00;1279.00,485.00;1105.00,477.00;1085.00,527.00;1027.00,476.00;827.00,469.00;796.00,554.00;663.00,555.00;617.00,463.00;271.00,456.00;277.00,532.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="1" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,628.00;0.00,668.00;1279.00,668.00;1279.00,483.00;1064.00,475.00;1043.00,521.00;996.00,475.00;822.00,469.00;793.00,550.00;657.00,554.00;605.00,463.00;220.00,464.00;267.00,507.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="2" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,626.00;0.00,668.00;1279.00,668.00;1279.00,484.00;1034.00,475.00;1010.00,516.00;811.00,470.00;784.00,551.00;593.00,524.00;595.00,463.00;195.00,464.00;241.00,533.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="3" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,628.00;0.00,668.00;1279.00,668.00;1279.00,485.00;953.00,511.00;807.00,470.00;778.00,551.00;582.00,524.00;577.00,464.00;174.00,460.00;208.00,539.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="4" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,624.00;0.00,668.00;1279.00,668.00;1279.00,484.00;810.00,472.00;774.00,551.00;573.00,524.00;571.00,463.00;162.00,457.00;194.00,535.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="5" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,618.00;0.00,668.00;1279.00,668.00;1279.00,485.00;800.00,473.00;767.00,552.00;562.00,525.00;557.00,464.00;133.00,456.00;177.00,531.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="6" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,622.00;0.00,668.00;1279.00,668.00;1279.00,484.00;798.00,473.00;764.00,554.00;555.00,525.00;548.00,463.00;119.00,456.00;154.00,536.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="7" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,619.00;0.00,668.00;1279.00,668.00;1279.00,484.00;795.00,474.00;763.00,554.00;626.00,560.00;546.00,525.00;545.00,465.00;58.00,464.00;137.00,534.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="8" outside="0" occluded="0" keyframe="1" z_order="0" points="9.00,465.00;130.00,526.00;0.00,604.00;0.00,668.00;1279.00,668.00;1279.00,486.00;794.00,474.00;762.00,555.00;621.00,562.00;516.00,460.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="9" outside="0" occluded="0" keyframe="1" z_order="0" points="9.00,469.00;100.00,529.00;0.00,596.00;0.00,668.00;1279.00,668.00;1279.00,488.00;794.00,471.00;756.00,558.00;615.00,563.00;532.00,526.00;528.00,460.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="10" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,466.00;77.00,526.00;0.00,582.00;0.00,668.00;1279.00,668.00;1279.00,488.00;795.00,471.00;756.00,559.00;624.00,566.00;527.00,528.00;524.00,461.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="11" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,464.00;49.00,549.00;0.00,576.00;0.00,668.00;1279.00,668.00;1279.00,488.00;794.00,470.00;756.00,561.00;522.00,531.00;525.00,462.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="12" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,463.00;0.00,668.00;1279.00,668.00;1279.00,490.00;799.00,470.00;762.00,560.00;614.00,568.00;519.00,531.00;523.00,462.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="13" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,463.00;0.00,668.00;1279.00,668.00;1279.00,492.00;803.00,468.00;765.00,562.00;624.00,573.00;516.00,531.00;518.00,463.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="14" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,461.00;0.00,668.00;1279.00,668.00;1279.00,495.00;813.00,472.00;775.00,565.00;627.00,576.00;522.00,539.00;518.00,472.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="15" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,460.00;0.00,668.00;1279.00,668.00;1279.00,497.00;841.00,473.00;784.00,569.00;642.00,580.00;526.00,541.00;496.00,459.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="16" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,460.00;0.00,668.00;1279.00,668.00;1279.00,497.00;853.00,476.00;796.00,573.00;648.00,584.00;532.00,542.00;504.00,459.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="17" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,458.00;0.00,668.00;1279.00,668.00;1273.00,500.00;864.00,479.00;814.00,578.00;664.00,589.00;543.00,546.00;526.00,462.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="18" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,459.00;0.00,668.00;1279.00,668.00;1279.00,504.00;896.00,480.00;884.00,558.00;681.00,594.00;554.00,548.00;546.00,462.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="19" outside="0" occluded="0" keyframe="1" z_order="0" points="0.00,459.00;0.00,668.00;1279.00,668.00;1279.00,496.00;944.00,486.00;913.00,564.00;705.00,601.00;565.00,550.00;558.00,463.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+  </track>
+  <track id="2" label="lane" source="auto">
+    <polyline frame="0" outside="0" occluded="0" keyframe="1" z_order="0" points="67.00,616.00;93.00,600.20;148.00,584.40;191.00,568.60;230.00,552.80;250.00,537.00">
+      <attribute name="color">yellow</attribute>
+      <attribute name="kind">single</attribute>
+      <attribute name="position">L1</attribute>
+      <attribute name="style">dashed</attribute>
+    </polyline>
+    <polyline frame="1" outside="0" occluded="0" keyframe="1" z_order="0" points="8.00,639.00;66.00,612.40;137.00,585.80;206.00,559.20;255.00,532.60;267.00,506.00">
+      <attribute name="color">yellow</attribute>
+      <attribute name="kind">single</attribute>
+      <attribute name="position">L1</attribute>
+      <attribute name="style">dashed</attribute>
+    </polyline>
+    <polyline frame="2" outside="0" occluded="0" keyframe="1" z_order="0" points="9.00,639.00;47.00,618.40;101.00,597.80;151.50,577.20;196.00,556.60;227.00,536.00">
+      <attribute name="color">yellow</attribute>
+      <attribute name="kind">single</attribute>
+      <attribute name="position">L1</attribute>
+      <attribute name="style">dashed</attribute>
+    </polyline>
+    <polyline frame="3" outside="0" occluded="0" keyframe="1" z_order="0" points="10.00,638.00;63.00,609.20;132.00,580.40;194.50,551.60;223.00,522.80;210.00,494.00">
+      <attribute name="color">yellow</attribute>
+      <attribute name="kind">single</attribute>
+      <attribute name="position">L1</attribute>
+      <attribute name="style">dashed</attribute>
+    </polyline>
+    <polyline frame="4" outside="0" occluded="0" keyframe="1" z_order="0" points="10.00,637.00;54.00,610.80;111.00,584.60;164.00,558.40;200.00,532.20;202.00,506.00">
+      <attribute name="color">yellow</attribute>
+      <attribute name="kind">single</attribute>
+      <attribute name="position">L1</attribute>
+      <attribute name="style">dashed</attribute>
+    </polyline>
+    <polyline frame="5" outside="0" occluded="0" keyframe="1" z_order="0" points="7.00,638.00;43.00,610.40;101.00,582.80;151.00,555.20;180.00,527.60;174.50,500.00">
+      <attribute name="color">yellow</attribute>
+      <attribute name="kind">single</attribute>
+      <attribute name="position">L1</attribute>
+      <attribute name="style">dashed</attribute>
+    </polyline>
+    <polyline frame="6" outside="0" occluded="0" keyframe="1" z_order="0" points="89.50,593.00;108.00,575.20;135.50,557.40;151.00,539.60;159.00,521.80;157.00,504.00">
+      <attribute name="color">yellow</attribute>
+      <attribute name="kind">single</attribute>
+      <attribute name="position">L1</attribute>
+      <attribute name="style">dashed</attribute>
+    </polyline>
+    <polyline frame="7" outside="0" occluded="0" keyframe="1" z_order="0" points="62.00,597.00;82.00,581.00;103.00,565.00;121.00,549.00;138.00,533.00;141.00,517.00">
+      <attribute name="color">yellow</attribute>
+      <attribute name="kind">single</attribute>
+      <attribute name="position">L1</attribute>
+      <attribute name="style">dashed</attribute>
+    </polyline>
+    <polyline frame="8" outside="0" occluded="0" keyframe="1" z_order="0" points="4.00,621.00;15.00,605.80;46.50,590.60;65.00,575.40;91.00,560.20;106.00,545.00">
+      <attribute name="color">yellow</attribute>
+      <attribute name="kind">single</attribute>
+      <attribute name="position">L1</attribute>
+      <attribute name="style">dashed</attribute>
+    </polyline>
+    <polyline frame="9" outside="0" occluded="0" keyframe="1" z_order="0" points="7.00,611.00;15.00,594.40;53.00,577.80;72.00,561.20;91.00,544.60;98.00,528.00">
+      <attribute name="color">yellow</attribute>
+      <attribute name="kind">single</attribute>
+      <attribute name="position">L1</attribute>
+      <attribute name="style">dashed</attribute>
+    </polyline>
+    <polyline frame="10" outside="0" occluded="0" keyframe="1" z_order="0" points="5.50,601.00;13.00,586.40;39.00,571.80;57.50,557.20;73.00,542.60;77.00,528.00">
+      <attribute name="color">yellow</attribute>
+      <attribute name="kind">single</attribute>
+      <attribute name="position">L1</attribute>
+      <attribute name="style">dashed</attribute>
+    </polyline>
+    <polyline frame="12" outside="0" occluded="0" keyframe="1" z_order="0" points="9.00,586.00;10.00,573.40;9.00,560.80;8.00,548.20;9.00,535.60;10.00,523.00">
+      <attribute name="color">yellow</attribute>
+      <attribute name="kind">single</attribute>
+      <attribute name="position">L1</attribute>
+      <attribute name="style">dashed</attribute>
+    </polyline>
+  </track>
+  <track id="3" label="road_curb" source="auto">
+    <polyline frame="0" outside="0" occluded="0" keyframe="1" z_order="0" points="28.00,631.00;59.00,613.00;105.00,595.00;160.00,577.00;209.00,559.00;233.00,541.00" />
+    <polyline frame="1" outside="0" occluded="0" keyframe="1" z_order="0" points="20.00,630.00;53.00,612.60;104.00,595.20;158.00,577.80;198.00,560.40;219.00,543.00" />
+    <polyline frame="2" outside="0" occluded="0" keyframe="1" z_order="0" points="23.00,628.00;78.00,602.80;147.50,577.60;205.00,552.40;241.00,527.20;244.00,502.00" />
+    <polyline frame="3" outside="0" occluded="0" keyframe="1" z_order="0" points="20.00,630.00;66.00,605.80;125.00,581.60;176.00,557.40;211.00,533.20;217.00,509.00" />
+  </track>
+  <track id="4" label="road_curb" source="auto">
+    <polyline frame="6" outside="0" occluded="0" keyframe="1" z_order="0" points="19.00,625.00;44.00,607.60;78.00,590.20;106.00,572.80;128.00,555.40;143.00,538.00" />
+    <polyline frame="7" outside="0" occluded="0" keyframe="1" z_order="0" points="20.00,621.00;49.00,597.80;82.00,574.60;117.00,551.40;137.00,528.20;133.00,505.00" />
+    <polyline frame="8" outside="0" occluded="0" keyframe="1" z_order="0" points="18.00,606.00;46.00,585.80;81.00,565.60;109.00,545.40;125.00,525.20;112.00,505.00" />
+    <polyline frame="9" outside="0" occluded="0" keyframe="1" z_order="0" points="19.00,599.00;36.00,582.60;61.00,566.20;80.00,549.80;93.00,533.40;97.00,517.00" />
+    <polyline frame="10" outside="0" occluded="0" keyframe="1" z_order="0" points="20.00,584.00;31.00,570.00;52.00,556.00;68.50,542.00;72.00,528.00;68.00,514.00" />
+    <polyline frame="11" outside="0" occluded="0" keyframe="1" z_order="0" points="22.00,578.00;29.00,568.00;43.00,558.00;42.00,548.00;32.00,538.00;26.00,528.00" />
+  </track>
+  <track id="5" label="road_curb" source="auto">
+    <polyline frame="16" outside="0" occluded="0" keyframe="1" z_order="0" points="666.00,585.00;731.00,559.00;571.50,533.00;1190.00,507.00;931.00,481.00;299.00,455.00" />
+    <polyline frame="17" outside="0" occluded="0" keyframe="1" z_order="0" points="679.00,590.00;750.00,562.60;581.50,535.20;1203.00,507.80;952.00,480.40;272.00,453.00" />
+    <polyline frame="18" outside="0" occluded="0" keyframe="1" z_order="0" points="699.00,595.00;772.00,567.00;592.00,539.00;889.00,511.00;1013.00,483.00;285.00,455.00" />
+    <polyline frame="19" outside="0" occluded="0" keyframe="1" z_order="0" points="716.00,602.00;799.50,572.40;600.50,542.80;915.00,513.20;1065.00,483.60;286.00,454.00" />
+  </track>
+  <track id="6" label="traffic_sign" source="auto">
+    <box frame="0" outside="0" occluded="0" keyframe="1" z_order="0" xtl="676.00" ytl="388.00" xbr="719.00" ybr="424.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="1" outside="0" occluded="0" keyframe="1" z_order="0" xtl="679.00" ytl="386.00" xbr="725.00" ybr="422.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="2" outside="0" occluded="0" keyframe="1" z_order="0" xtl="683.00" ytl="384.00" xbr="728.00" ybr="420.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="3" outside="0" occluded="0" keyframe="1" z_order="0" xtl="689.00" ytl="384.00" xbr="736.00" ybr="419.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="4" outside="0" occluded="0" keyframe="1" z_order="0" xtl="698.00" ytl="382.00" xbr="742.00" ybr="417.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="5" outside="0" occluded="0" keyframe="1" z_order="0" xtl="707.00" ytl="379.00" xbr="754.00" ybr="417.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="6" outside="0" occluded="0" keyframe="1" z_order="0" xtl="720.00" ytl="379.00" xbr="764.00" ybr="417.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="7" outside="0" occluded="0" keyframe="1" z_order="0" xtl="733.00" ytl="378.00" xbr="784.00" ybr="418.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" z_order="0" xtl="751.00" ytl="377.00" xbr="798.00" ybr="417.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="9" outside="0" occluded="0" keyframe="1" z_order="0" xtl="768.00" ytl="375.00" xbr="818.00" ybr="417.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="10" outside="0" occluded="0" keyframe="1" z_order="0" xtl="790.00" ytl="374.00" xbr="839.00" ybr="416.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="11" outside="0" occluded="0" keyframe="1" z_order="0" xtl="813.00" ytl="372.00" xbr="863.00" ybr="415.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="12" outside="0" occluded="0" keyframe="1" z_order="0" xtl="841.00" ytl="371.00" xbr="893.00" ybr="415.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+  </track>
+  <track id="7" label="traffic_sign" source="auto">
+    <box frame="0" outside="0" occluded="0" keyframe="1" z_order="0" xtl="775.00" ytl="420.00" xbr="807.00" ybr="437.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="1" outside="0" occluded="0" keyframe="1" z_order="0" xtl="779.00" ytl="419.00" xbr="816.00" ybr="440.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="2" outside="0" occluded="0" keyframe="1" z_order="0" xtl="785.00" ytl="419.00" xbr="825.00" ybr="440.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="3" outside="0" occluded="0" keyframe="1" z_order="0" xtl="794.00" ytl="419.00" xbr="833.00" ybr="440.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="4" outside="0" occluded="0" keyframe="1" z_order="0" xtl="804.00" ytl="418.00" xbr="844.00" ybr="440.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="5" outside="0" occluded="0" keyframe="1" z_order="0" xtl="818.00" ytl="419.00" xbr="858.00" ybr="437.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="6" outside="0" occluded="0" keyframe="1" z_order="0" xtl="836.00" ytl="417.00" xbr="878.00" ybr="439.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="7" outside="0" occluded="0" keyframe="1" z_order="0" xtl="852.00" ytl="416.00" xbr="894.00" ybr="440.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" z_order="0" xtl="875.00" ytl="415.00" xbr="914.00" ybr="440.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+  </track>
+  <track id="8" label="traffic_sign" source="auto">
+    <box frame="0" outside="0" occluded="0" keyframe="1" z_order="0" xtl="0.00" ytl="502.00" xbr="202.00" ybr="563.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="2" outside="0" occluded="0" keyframe="1" z_order="0" xtl="0.00" ytl="509.00" xbr="110.00" ybr="544.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="3" outside="0" occluded="0" keyframe="1" z_order="0" xtl="0.00" ytl="516.00" xbr="81.00" ybr="540.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="5" outside="0" occluded="0" keyframe="1" z_order="0" xtl="0.00" ytl="519.00" xbr="46.00" ybr="535.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+  </track>
+  <track id="9" label="traffic_sign" source="auto">
+    <box frame="7" outside="0" occluded="0" keyframe="1" z_order="0" xtl="51.00" ytl="414.00" xbr="99.00" ybr="449.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" z_order="0" xtl="0.00" ytl="411.00" xbr="88.00" ybr="457.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="9" outside="0" occluded="0" keyframe="1" z_order="0" xtl="0.00" ytl="411.00" xbr="96.00" ybr="456.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="11" outside="0" occluded="0" keyframe="1" z_order="0" xtl="39.00" ytl="411.00" xbr="68.00" ybr="449.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+  </track>
+  <track id="10" label="traffic_sign" source="auto">
+    <box frame="7" outside="0" occluded="0" keyframe="1" z_order="0" xtl="0.00" ytl="503.00" xbr="76.00" ybr="523.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" z_order="0" xtl="0.00" ytl="488.00" xbr="96.00" ybr="545.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="9" outside="0" occluded="0" keyframe="1" z_order="0" xtl="0.00" ytl="480.00" xbr="79.00" ybr="543.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="10" outside="0" occluded="0" keyframe="1" z_order="0" xtl="0.00" ytl="491.00" xbr="55.00" ybr="531.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="11" outside="0" occluded="0" keyframe="1" z_order="0" xtl="0.00" ytl="496.00" xbr="26.00" ybr="528.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+  </track>
+  <track id="11" label="traffic_sign" source="auto">
+    <box frame="8" outside="0" occluded="0" keyframe="1" z_order="0" xtl="287.00" ytl="440.00" xbr="306.00" ybr="455.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="9" outside="0" occluded="0" keyframe="1" z_order="0" xtl="292.00" ytl="439.00" xbr="323.00" ybr="460.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="10" outside="0" occluded="0" keyframe="1" z_order="0" xtl="305.00" ytl="438.00" xbr="337.00" ybr="459.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+  </track>
+  <track id="12" label="traffic_sign" source="auto">
+    <box frame="17" outside="0" occluded="0" keyframe="1" z_order="0" xtl="890.00" ytl="474.00" xbr="940.00" ybr="493.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="18" outside="0" occluded="0" keyframe="1" z_order="0" xtl="891.00" ytl="470.00" xbr="997.00" ybr="495.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+    <box frame="19" outside="0" occluded="0" keyframe="1" z_order="0" xtl="917.00" ytl="467.00" xbr="1066.00" ybr="499.00">
+      <attribute name="facing">front</attribute>
+      <attribute name="group">other</attribute>
+    </box>
+  </track>
+</annotations>

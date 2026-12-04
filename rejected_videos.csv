@@ -1,0 +1,4 @@
+candidate_id,source_type,url_or_channel,licence_found,checked_timestamp,rejection_reason,checked_by
+rej01,youtube_cc,https://www.youtube.com/watch?v=YjR7oU36Kdk | CC KAMERA,CC BY (YouTube Creative Commons Attribution),00:02:01,"Đường đất lầy nông thôn hoàn toàn không có vạch đường, bó vỉa hay biển báo; không phù hợp taxonomy Road v2.0",Nguyễn Khánh Tùng
+rej02,youtube_cc,https://www.youtube.com/watch?v=jXScELvhzy8 | Life By Abe,CC BY (YouTube Creative Commons Attribution),00:01:00,"Quay xe máy ban đêm ngược đèn pha chói mạnh, mặt đường tối khó phân định mép vạch rõ cho overlap clip",Đinh Thành Vinh
+rej03,youtube_standard,Standard YouTube License dashcam VN sample,Standard YouTube License,00:00:15,"Vi phạm quy định nguồn dữ liệu (QCD-25): giấy phép Standard YouTube License không được phép sử dụng",Nguyễn Khánh Tùng
