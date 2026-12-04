@@ -2,7 +2,7 @@
 
 ## Memo 5 dòng (theo đúng mẫu Lab Day 20)
 
-Nhóm: **VPTT** · Guideline: **v1** · Ngày: **2026-12-04** · Dữ liệu: **10 clip / 200 frame** (`0` tự quay, `10` Creative Commons Attribution; `1280 px` rộng, `0` frame trùng)
+Nhóm: **Vinh, Phát, Thọ, Tùng** · Guideline: **v1** · Ngày: **2026-12-04** · Dữ liệu: **10 clip / 200 frame** (`0` tự quay, `10` Creative Commons Attribution; `1280 px` rộng, `0` frame trùng)
 Mẫu kiểm: **123 nhãn** (`≥ 60`) · lỗi nặng: **0** · lỗi chính: **1,63%** (`2/123 ≤ 5%`) · lỗi nhẹ: **0** · lỗi dữ liệu (`QCD-25..27`): **0**
 Đồng thuận (2 overlap clip `c01, c02`): F1 **0,8014 → 0,9364** · kappa TB **0,6742 → 0,9427** *(pooled `0,8662 → 0,9648`)* · ID switch **2 → 0** · lane dev **7,74 → 3,54 px** · vs `team-gold` **0,9639–0,9744**
 Quyết định: **Release** — lý do: đạt đồng thời `0` lỗi nặng, tỉ lệ lỗi chính `1,63% ≤ 5%`, `0` lỗi dữ liệu QCD-25..27, `0` form CR tồn đọng (`4/4` form đã Approve), và F1 so với `team-gold` vượt ngưỡng `0,85`.
