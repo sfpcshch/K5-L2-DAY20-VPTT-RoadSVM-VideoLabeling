@@ -7,12 +7,26 @@ regions of vehicles, and optionally masks dashcam HUD timestamp/GPS bars.
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 import cv2
 import numpy as np
 from ultralytics import YOLO
 
-DEFAULT_MODEL = "/home/tung/K5-L23-Day08-2A202603144-NguyenKhanhTung-AI-Assisted-Labeling/models/yolo26s.pt"
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def resolve_default_model() -> str:
+    env_path = os.environ.get("YOLO_WEIGHTS", "").strip()
+    if env_path and Path(env_path).exists():
+        return env_path
+    local_weights = ROOT / "models" / "yolo26s.pt"
+    if local_weights.exists():
+        return str(local_weights)
+    return "yolo26s.pt"
+
+
+DEFAULT_MODEL = resolve_default_model()
 
 # COCO classes: 0=person, 1=bicycle, 2=car, 3=motorcycle, 5=bus, 7=truck
 PERSON_CLASSES = {0}

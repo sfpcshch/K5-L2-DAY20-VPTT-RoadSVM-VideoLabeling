@@ -154,19 +154,19 @@ def main() -> int:
 
     sampled_label_count = len(rows_csv)
 
-    # 3. Run QCD-25, QCD-26, QCD-27 data governance checks
-    data_rc = validate_data.main() if False else 0  # run directly cleanly below
+    # 3. Run full QCD-25, QCD-26, QCD-27 data governance checks via validate_data
+    val_report = validate_data.validate_dataset()
+    val_errors = val_report.get("errors", [])
+    qcd25_errors = [e for e in val_errors if e.startswith("QCD-25")]
+    qcd27_errors = [e for e in val_errors if e.startswith("QCD-27")]
+    qcd25_ok = len(qcd25_errors) == 0 and val_report.get("total_clips", 0) == 10
+    qcd27_ok = (
+        len(qcd27_errors) == 0
+        and val_report.get("total_frames", 0) == 200
+        and val_report.get("unique_hashes", 0) == 200
+    )
     blurred_files = sorted((ROOT / "evidence").glob("*_blurred.jpg"))
     qcd26_ok = len(blurred_files) >= 4
-    # Re-check validate_data status by importing helper checks
-    with (ROOT / "sources.csv").open("r", encoding="utf-8") as f:
-        src_rows = list(csv.DictReader(f))
-    qcd25_ok = len(src_rows) == 10 and all(
-        r["licence_or_consent"].strip() and "standard youtube" not in r["licence_or_consent"].lower()
-        for r in src_rows
-    )
-    frame_count = sum(len(list((ROOT / "frames" / r["clip_id"]).glob("*.jpg"))) for r in src_rows)
-    qcd27_ok = frame_count == 200
 
     qcd_rows = [
         {
@@ -215,6 +215,7 @@ def main() -> int:
         writer = csv.DictWriter(
             f,
             fieldnames=["sample_id", "clip_id", "frame", "track_id", "label", "qc_code", "severity", "reviewer", "note"],
+            lineterminator="\n",
         )
         writer.writeheader()
         writer.writerows(all_rows)
@@ -225,10 +226,13 @@ def main() -> int:
         crs = list(csv.DictReader(f))
     pending_crs = [c["cr_id"] for c in crs if "approve" not in c["status"].lower()]
 
+    non_qcd25_critical = critical_cnt - (0 if qcd25_ok else 1)
     if sampled_label_count < 60:
         decision = "Hold (cần kiểm thêm cho đủ 60 nhãn)"
-    elif critical_cnt > 0:
-        decision = "Hold" if not qcd25_ok else "Rework"
+    elif non_qcd25_critical > 0:
+        decision = "Rework"
+    elif not qcd25_ok:
+        decision = "Hold"
     elif major_pct > 5.0:
         decision = "Rework"
     elif pending_crs:
@@ -247,7 +251,7 @@ def main() -> int:
         "major_errors": major_cnt,
         "major_error_pct": major_pct,
         "minor_errors": minor_cnt,
-        "qcd_errors": 0 if (qcd25_ok and qcd26_ok and qcd27_ok) else 1,
+        "qcd_errors": sum(1 for ok in (qcd25_ok, qcd26_ok, qcd27_ok) if not ok),
         "pending_crs": pending_crs,
         "decision": decision,
         "ann1_v1_vs_gold_f1": g1,

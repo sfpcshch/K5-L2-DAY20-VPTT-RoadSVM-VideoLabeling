@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -17,10 +19,12 @@ TMP_DIR = ROOT / "tmp_preview"
 
 
 def setup_font() -> None:
+    noto_loaded = False
     for p in ("/usr/share/fonts/noto/NotoSans-Regular.ttf", "/usr/share/fonts/noto/NotoSans-Bold.ttf"):
         if Path(p).exists():
             font_manager.fontManager.addfont(p)
-    plt.rcParams["font.family"] = "Noto Sans"
+            noto_loaded = True
+    plt.rcParams["font.family"] = "Noto Sans" if noto_loaded else "DejaVu Sans"
     plt.rcParams["axes.edgecolor"] = "#CBD5E1"
     plt.rcParams["axes.linewidth"] = 0.8
 
@@ -134,6 +138,18 @@ def build_prelabel_chart(pre_json: Path, out_png: Path) -> None:
 
 def main() -> int:
     setup_font()
+    TMP_DIR.mkdir(parents=True, exist_ok=True)
+    code_dir = ROOT / "code"
+    if not (TMP_DIR / "iaa_summary.json").exists():
+        subprocess.run(
+            [sys.executable, str(code_dir / "compute_iaa.py"), "--verify-all", "--out-json", str(TMP_DIR / "iaa_summary.json")],
+            check=True,
+        )
+    if not (TMP_DIR / "prelabel_eval.json").exists():
+        subprocess.run(
+            [sys.executable, str(code_dir / "eval_prelabel.py"), "--out-json", str(TMP_DIR / "prelabel_eval.json")],
+            check=True,
+        )
     build_iaa_chart(TMP_DIR / "iaa_summary.json", CHARTS_DIR / "iaa_v0_vs_v1.png")
     build_prelabel_chart(TMP_DIR / "prelabel_eval.json", CHARTS_DIR / "prelabel_breakdown.png")
     return 0

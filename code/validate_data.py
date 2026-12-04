@@ -26,13 +26,23 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def main() -> int:
+def validate_dataset() -> dict:
     errors: list[str] = []
     warnings: list[str] = []
 
     if not SOURCES_CSV.exists():
-        print("FATAL: sources.csv missing", file=sys.stderr)
-        return 1
+        return {
+            "status": "FAIL",
+            "total_clips": 0,
+            "total_frames": 0,
+            "unique_hashes": 0,
+            "scene_counts": {},
+            "night_rain_clips": 0,
+            "overlap_clips": [],
+            "errors": ["QCD-25: sources.csv missing"],
+            "warnings": [],
+            "clips": [],
+        }
 
     with SOURCES_CSV.open("r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -132,7 +142,7 @@ def main() -> int:
     if len(overlap_clips) != 2:
         errors.append(f"Overlap requirement failed: expected 2 overlap clips, got {overlap_clips}")
 
-    report = {
+    return {
         "status": "PASS" if not errors else "FAIL",
         "total_clips": len(rows),
         "total_frames": sum(c["frames"] for c in clip_stats),
@@ -144,8 +154,12 @@ def main() -> int:
         "warnings": warnings,
         "clips": clip_stats,
     }
+
+
+def main() -> int:
+    report = validate_dataset()
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    return 0 if not errors else 1
+    return 0 if report["status"] == "PASS" else 1
 
 
 if __name__ == "__main__":

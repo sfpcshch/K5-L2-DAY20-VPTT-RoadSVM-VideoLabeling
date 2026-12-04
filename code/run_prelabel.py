@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -24,7 +25,19 @@ from cvat_xml import CvatVideoAnnotation, ShapeSample, Track, write_cvat_xml
 ROOT = Path(__file__).resolve().parent.parent
 FRAMES_DIR = ROOT / "frames"
 EXPORT_DIR = ROOT / "cvat_export"
-YOLO_WEIGHTS = "/home/tung/K5-L23-Day08-2A202603144-NguyenKhanhTung-AI-Assisted-Labeling/models/yolo26s.pt"
+
+
+def resolve_yolo_weights() -> str:
+    env_path = os.environ.get("YOLO_WEIGHTS", "").strip()
+    if env_path and Path(env_path).exists():
+        return env_path
+    local_weights = ROOT / "models" / "yolo26s.pt"
+    if local_weights.exists():
+        return str(local_weights)
+    return "yolo26s.pt"
+
+
+YOLO_WEIGHTS = resolve_yolo_weights()
 SEG_MODEL = "nvidia/segformer-b2-finetuned-cityscapes-1024-1024"
 
 # Cityscapes label IDs: 0=road, 1=sidewalk, 6=traffic light, 7=traffic sign

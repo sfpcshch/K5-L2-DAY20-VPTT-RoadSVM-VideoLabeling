@@ -174,12 +174,20 @@ def extract_frames(video_path: Path, offset_s: int, clip_id: str, force: bool = 
 
 
 def load_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    for path in (
-        "/usr/share/fonts/noto/NotoSans-Bold.ttf",
-        "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
-    ):
-        if Path(path).exists():
-            return ImageFont.truetype(path, size=size)
+    candidates = [
+        Path("/usr/share/fonts/noto/NotoSans-Bold.ttf"),
+        Path("/usr/share/fonts/TTF/DejaVuSans-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+    ]
+    try:
+        import matplotlib
+
+        candidates.append(Path(matplotlib.__file__).parent / "mpl-data" / "fonts" / "ttf" / "DejaVuSans-Bold.ttf")
+    except Exception:
+        pass
+    for path in candidates:
+        if path.exists():
+            return ImageFont.truetype(str(path), size=size)
     return ImageFont.load_default()
 
 

@@ -7,6 +7,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -44,13 +46,53 @@ AMBER_BG = colors.HexColor("#FEF3C7")
 GREEN_BG = colors.HexColor("#DCFCE7")
 
 
+def _find_font(filename: str) -> str:
+    """Locate DejaVu TTF fonts across Linux, macOS, Windows, and matplotlib bundle."""
+    candidates = [
+        Path("/usr/share/fonts/TTF") / filename,
+        Path("/usr/share/fonts/truetype/dejavu") / filename,
+        Path("/usr/share/fonts/dejavu") / filename,
+    ]
+    try:
+        import matplotlib
+
+        candidates.append(Path(matplotlib.__file__).parent / "mpl-data" / "fonts" / "ttf" / filename)
+    except Exception:
+        pass
+    for p in candidates:
+        if p.exists():
+            return str(p)
+    raise FileNotFoundError(f"Cannot locate {filename} in system fonts or matplotlib bundle.")
+
+
 def register_fonts() -> None:
-    pdfmetrics.registerFont(TTFont("DV", "/usr/share/fonts/TTF/DejaVuSans.ttf"))
-    pdfmetrics.registerFont(TTFont("DV-Bold", "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf"))
-    pdfmetrics.registerFont(TTFont("DV-Oblique", "/usr/share/fonts/TTF/DejaVuSans-Oblique.ttf"))
-    pdfmetrics.registerFont(TTFont("DV-BoldOblique", "/usr/share/fonts/TTF/DejaVuSans-BoldOblique.ttf"))
-    pdfmetrics.registerFont(TTFont("DV-Mono", "/usr/share/fonts/TTF/DejaVuSansMono.ttf"))
+    pdfmetrics.registerFont(TTFont("DV", _find_font("DejaVuSans.ttf")))
+    pdfmetrics.registerFont(TTFont("DV-Bold", _find_font("DejaVuSans-Bold.ttf")))
+    pdfmetrics.registerFont(TTFont("DV-Oblique", _find_font("DejaVuSans-Oblique.ttf")))
+    pdfmetrics.registerFont(TTFont("DV-BoldOblique", _find_font("DejaVuSans-BoldOblique.ttf")))
+    pdfmetrics.registerFont(TTFont("DV-Mono", _find_font("DejaVuSansMono.ttf")))
     registerFontFamily("DV", normal="DV", bold="DV-Bold", italic="DV-Oblique", boldItalic="DV-BoldOblique")
+
+
+def ensure_summary_jsons() -> None:
+    """Auto-generate tmp_preview JSON summaries if missing (e.g. fresh git clone)."""
+    TMP_DIR.mkdir(parents=True, exist_ok=True)
+    code_dir = ROOT / "code"
+    if not (TMP_DIR / "iaa_summary.json").exists():
+        subprocess.run(
+            [sys.executable, str(code_dir / "compute_iaa.py"), "--verify-all", "--out-json", str(TMP_DIR / "iaa_summary.json")],
+            check=True,
+        )
+    if not (TMP_DIR / "prelabel_eval.json").exists():
+        subprocess.run(
+            [sys.executable, str(code_dir / "eval_prelabel.py"), "--out-json", str(TMP_DIR / "prelabel_eval.json")],
+            check=True,
+        )
+    if not (TMP_DIR / "qc2_summary.json").exists():
+        subprocess.run(
+            [sys.executable, str(code_dir / "qc_video_check.py"), "--out-json", str(TMP_DIR / "qc2_summary.json")],
+            check=True,
+        )
 
 
 def make_styles() -> dict[str, ParagraphStyle]:
@@ -248,6 +290,7 @@ def build_present_slides() -> None:
     W, H = 960.0, 540.0
     c = rl_canvas.Canvas(str(out_pdf), pagesize=(W, H))
 
+    ensure_summary_jsons()
     iaa = json.loads((TMP_DIR / "iaa_summary.json").read_text(encoding="utf-8"))
     pre = json.loads((TMP_DIR / "prelabel_eval.json").read_text(encoding="utf-8"))
     qc2 = json.loads((TMP_DIR / "qc2_summary.json").read_text(encoding="utf-8"))
@@ -398,12 +441,12 @@ def build_present_slides() -> None:
          Paragraph("v0", ParagraphStyle("th", fontName="DV-Bold", fontSize=8.5, textColor=colors.white)),
          Paragraph("v1", ParagraphStyle("th", fontName="DV-Bold", fontSize=8.5, textColor=colors.white)),
          Paragraph("Đạt?", ParagraphStyle("th", fontName="DV-Bold", fontSize=8.5, textColor=colors.white))],
-        ["F1 tổng thể", f"{v0o['f1']:.4f}", f"{v1o['f1']:.4f}", "Đạt"],
-        ["road_curb F1", f"{iaa['v0_iaa']['per_class']['road_curb']['f1']:.4f}", f"{iaa['v1_iaa']['per_class']['road_curb']['f1']:.4f}", "+0,33"],
-        ["lane F1", f"{iaa['v0_iaa']['per_class']['lane']['f1']:.4f}", f"{iaa['v1_iaa']['per_class']['lane']['f1']:.4f}", "+0,12"],
+        ["F1 tổng thể", f"{v0o['f1']:.4f}", f"{v1o['f1']:.4f}", "+0,14"],
+        ["road_curb F1", f"{iaa['v0_iaa']['per_class']['road_curb']['f1']:.4f}", f"{iaa['v1_iaa']['per_class']['road_curb']['f1']:.4f}", "+0,35"],
+        ["lane F1", f"{iaa['v0_iaa']['per_class']['lane']['f1']:.4f}", f"{iaa['v1_iaa']['per_class']['lane']['f1']:.4f}", "+0,11"],
         ["Lệch vạch lane", f"{v0o['mean_lane_dev_px']:.2f} px", f"{v1o['mean_lane_dev_px']:.2f} px", "≤ 5 px"],
         ["Kappa TB", f"{v0o['mean_attr_kappa']:.4f}", f"{v1o['mean_attr_kappa']:.4f}", "≥ 0,80"],
-        ["Biển group κ", f"{iaa['v0_iaa']['per_attribute_kappa']['traffic_sign.group']['kappa']:.4f}", f"{iaa['v1_iaa']['per_attribute_kappa']['traffic_sign.group']['kappa']:.4f}", "≥ 0,80"],
+        ["Biển group κ", f"{iaa['v0_iaa']['per_attribute_kappa']['traffic_sign.group']['kappa']:.4f}", f"{iaa['v1_iaa']['per_attribute_kappa']['traffic_sign.group']['kappa']:.4f}", "+0,69*"],
         ["ID switch", f"{v0o['id_switches_total']}", f"{v1o['id_switches_total']}", "0"],
         ["Flicker", f"{v0o['flicker_total']}", f"{v1o['flicker_total']}", "0"],
     ]
@@ -422,8 +465,8 @@ def build_present_slides() -> None:
     mtbl.wrapOn(c, 330, 300)
     mtbl.drawOn(c, 594, 152)
     draw_para(
-        "<b>3 chỗ thấp nhất ở v0:</b> (1) <i>traffic_sign.group</i> κ = −0,2581; (2) <i>road_curb</i> hẻm c02 F1 = 0,5714; (3) Lệch vạch 7,74 px & 2 ID switch khi bị xe che.",
-        594, 140, 328, size=9.0, leading=13,
+        "<b>3 chỗ thấp nhất v0:</b> (1) <i>traffic_sign.group</i> κ = −0,2581 (*v1 còn 1 track #11 lệch → chốt ở gold); (2) <i>road_curb</i> hẻm c02 F1 = 0,5714; (3) Lệch vạch 7,74 px & 2 ID switch.",
+        594, 140, 328, size=8.7, leading=12.6,
     )
     c.showPage()
 
@@ -439,7 +482,7 @@ def build_present_slides() -> None:
     draw_card(488, 140, 446, 314, "EC 2 · c02 (Quận 5): Hẻm có xe máy đỗ lề [CR-VPTT-04]", TEAL_DARK)
     c.drawImage(str(EVIDENCE_DIR / "ec_c02_f10_blurred.jpg"), 498, 232, width=426, height=188, preserveAspectRatio=True, mask="auto")
     draw_para(
-        "<b>• Bất đồng v0:</b> Trong hẻm đông xe máy đỗ sát lề, người gán bám bó vỉa cố định, người còn lại vẽ vòng theo thân xe đỗ hoặc bỏ sót lề phải (<i>road_curb</i> F1 = 0,5714).<br/><b>• Đề xuất duyệt:</b> <b>CR-VPTT-04 (Approve)</b> luôn vẽ <i>road_curb</i> theo bó vỉa/chân tường cố định + <i>occluded=1</i> → F1 tăng lên <b>0,9032</b>.",
+        "<b>• Bất đồng v0:</b> Trong hẻm đông xe máy đỗ sát lề, người gán bám bó vỉa cố định, người còn lại vẽ vòng theo thân xe đỗ hoặc bỏ sót lề phải (<i>road_curb</i> F1 = 0,5714).<br/><b>• Đề xuất duyệt:</b> <b>CR-VPTT-04 (Approve)</b> luôn vẽ <i>road_curb</i> theo bó vỉa/chân tường cố định + <i>occluded=1</i> → F1 tăng lên <b>0,9262</b>.",
         498, 226, 426, size=8.8, leading=12.4,
     )
 
